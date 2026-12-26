@@ -3,6 +3,7 @@ import { Airdrop } from '@/types/airdrop';
 // 数据刷新：2026-12-26。来源：官方渠道核实调研（见仓库外报告 airdrop-hub数据刷新2026-12-26.md）。
 // 旧 39 个项目中 23 个已结束、14 个待核已下架；Base/Polymarket 无官方空投确认，转 upcoming 观察并加防骗提示。
 // 预估价值未公布的一律写明，不编造数字；积分不等于代币承诺。参与前手动输入官网域名，永不分享助记词/私钥。
+// 本文件只放数据，可整体覆盖；查询与文案在 src/lib/airdrops.ts。
 export const mockAirdrops: Airdrop[] = [
   {
     id: '1',
@@ -16,6 +17,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（起始池为供应量 5%，兑换率未公布）',
     difficulty: 'medium',
+    cost: 'free',
     requirements: ['连接钱包', '做社交/内容任务（零成本）或交易任务（需资金）'],
     steps: [
       '打开官网连接钱包',
@@ -41,6 +43,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（Stage 3 奖励币种/汇率未确认）',
     difficulty: 'easy',
+    cost: 'free',
     requirements: ['官网注册', '下载官方应用并保持在线'],
     steps: [
       '官网注册',
@@ -66,6 +69,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（至少 3% REYA 供应量，兑换率未公布）',
     difficulty: 'hard',
+    cost: 'funds',
     requirements: ['加入 waitlist 获准入', '存入 USDC 交易或质押'],
     steps: [
       '官网加入 waitlist',
@@ -91,6 +95,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '创世供应 30% 全额解锁（仅限已合格者）',
     difficulty: 'easy',
+    cost: 'closed',
     requirements: ['2026-11-06 快照时为合格积分持有者', '使用自托管钱包接收'],
     steps: [
       '登录 app.extended.exchange',
@@ -117,6 +122,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（空投规模/兑换率未公布）',
     difficulty: 'medium',
+    cost: 'funds',
     requirements: ['Kraken Pro 账户（需 KYC）或生态 DApp 参与'],
     steps: [
       '关注官方分配细则',
@@ -142,6 +148,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（未发币，Vectors 兑换未公布）',
     difficulty: 'medium',
+    cost: 'funds',
     requirements: ['持有 USDx/sUSDx 或组 LP'],
     steps: [
       '官网连接钱包',
@@ -167,6 +174,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '按月池分配，个人份额未公布',
     difficulty: 'medium',
+    cost: 'funds',
     requirements: ['持有 USN/sUSN 或提供流动性'],
     steps: [
       '官网连接钱包',
@@ -193,6 +201,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（代币/兑换率均未公布）',
     difficulty: 'hard',
+    cost: 'funds',
     requirements: ['确认准入方式', '存入资金交易'],
     steps: [
       '官网确认准入方式',
@@ -218,6 +227,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（空投/代币未官方确认）',
     difficulty: 'hard',
+    cost: 'funds',
     requirements: ['邀请链接准入', '存入 USDC'],
     steps: [
       '通过邀请链接获得准入',
@@ -243,6 +253,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（代币名/兑换率未公布）',
     difficulty: 'hard',
+    cost: 'funds',
     requirements: ['登录并存入保证金'],
     steps: [
       'Google 登录或 Console Wallet 连接',
@@ -268,6 +279,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（条款称积分无货币价值）',
     difficulty: 'hard',
+    cost: 'funds',
     requirements: ['Aptos 钱包', '存入 USDC'],
     steps: [
       '连接 Aptos 钱包',
@@ -293,6 +305,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: 'Season 2 为 9% APYX，TGE 全额解锁',
     difficulty: 'hard',
+    cost: 'funds',
     requirements: ['持有/commit apxUSD 或 LP 路线'],
     steps: [
       '官网连接钱包',
@@ -318,6 +331,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（最高 5% STRN，积分不构成代币承诺）',
     difficulty: 'hard',
+    cost: 'funds',
     requirements: ['持有 USDat/sUSDat 或组 LP'],
     steps: [
       '官网连接钱包',
@@ -343,6 +357,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '总池最高为供应 30%，兑换为质押 RIVER，汇率动态',
     difficulty: 'easy',
+    cost: 'free',
     requirements: ['连接钱包并绑定 X 账号'],
     steps: [
       '打开 app 连接钱包',
@@ -369,6 +384,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '2.75% RE 加未领取回收份额，分四期归属',
     difficulty: 'hard',
+    cost: 'funds',
     requirements: ['持有/借贷 reUSD 或 reUSDe'],
     steps: [
       '官网连接钱包',
@@ -395,6 +411,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（未发币，Bolts 无兑换承诺）',
     difficulty: 'medium',
+    cost: 'free',
     requirements: ['官网注册', '完成子网任务'],
     steps: [
       '官网注册',
@@ -446,6 +463,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: 'Season 4 分配待公布',
     difficulty: 'medium',
+    cost: 'funds',
     requirements: ['Solana 钱包', '持有至少 1 USX'],
     steps: [
       '连接 Solana 钱包',
@@ -472,6 +490,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'upcoming',
     estimatedValue: '供应 5% 分给 7,748 名用户（仅限已合格者）',
     difficulty: 'easy',
+    cost: 'closed',
     requirements: ['2026-12-01 快照时 Loyalty Pass 17 级以上'],
     steps: [
       '打开官方 checker（手动输入核对域名）',
@@ -496,6 +515,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'active',
     estimatedValue: '未公布（未发币，空投未承诺）',
     difficulty: 'hard',
+    cost: 'free',
     requirements: ['读官方文档', '领测试网水龙头'],
     steps: [
       '读官方文档并核对官方 X 置顶链接',
@@ -521,6 +541,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'upcoming',
     estimatedValue: '未公布（无官方空投确认）',
     difficulty: 'easy',
+    cost: 'none',
     requirements: ['无官方空投，切勿连接不明领取站'],
     steps: [
       '关注 Base 官方渠道',
@@ -544,6 +565,7 @@ export const mockAirdrops: Airdrop[] = [
     status: 'upcoming',
     estimatedValue: '未公布（无官方空投确认）',
     difficulty: 'easy',
+    cost: 'none',
     requirements: ['无官方空投，切勿连接不明领取站'],
     steps: [
       '只访问 polymarket.com',
