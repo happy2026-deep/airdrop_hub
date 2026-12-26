@@ -166,7 +166,7 @@ export const mockAirdrops: Airdrop[] = [
     id: '7',
     slug: 'noon',
     name: 'Noon December Staking Season',
-    description: '收益型稳定币协议（USN/sUSN），NOON 已上线，积分每月月末按占比分配当月池，官方 App 现显示 December 2026 Pool。需资金，稳定币脱锚风险自负。当期赛季日期以官方 App 为准。',
+    description: '收益型稳定币协议（USN/sUSN），NOON 已上线，积分每月月末按占比分配当月池，官方 App 现显示 December 2026 Pool。需资金，稳定币脱锚风险自负。受限地区：官方 sUSN 质押条款写明美国公民、居民或位于美国者不可使用，受经济/贸易制裁者亦不可；USN 条款将 Restricted Territory 定义为受制裁或禁运的司法辖区及公司在网站公告指定的地区。美国 IP 打开官方 App 会显示 Access Denied（Prohibited State）。当期赛季日期以官方 App 为准。',
     projectUrl: 'https://noon.capital',
     logoUrl: '/logos/noon.png',
     category: 'DeFi',
@@ -175,7 +175,7 @@ export const mockAirdrops: Airdrop[] = [
     estimatedValue: '按月池分配，个人份额未公布',
     difficulty: 'medium',
     cost: 'funds',
-    requirements: ['持有 USN/sUSN 或提供流动性'],
+    requirements: ['持有 USN/sUSN 或提供流动性', '非美国公民/居民且不位于美国，非受制裁者'],
     steps: [
       '官网连接钱包',
       '持有 USN/sUSN',
