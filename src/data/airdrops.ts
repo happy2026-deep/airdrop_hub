@@ -1,1147 +1,558 @@
 import { Airdrop } from '@/types/airdrop';
 
-// 示例数据，之后会从数据库或API获取
+// 数据刷新：2026-12-26。来源：官方渠道核实调研（见仓库外报告 airdrop-hub数据刷新2026-12-26.md）。
+// 旧 39 个项目中 23 个已结束、14 个待核已下架；Base/Polymarket 无官方空投确认，转 upcoming 观察并加防骗提示。
+// 预估价值未公布的一律写明，不编造数字；积分不等于代币承诺。参与前手动输入官网域名，永不分享助记词/私钥。
 export const mockAirdrops: Airdrop[] = [
   {
     id: '1',
-    slug: 'layerzero',
-    name: 'LayerZero',
-    description: '跨链互操作协议，连接多个区块链网络。通过跨链桥接和消息传递获得积分。',
-    projectUrl: 'https://layerzero.network',
-    logoUrl: '/logos/layerzero.png',
-    category: 'Infrastructure',
+    slug: 'cancore-genesis',
+    name: 'Cancore Genesis Season 1',
+    description: '连接 Canton Network 资产与公链流动性的非托管交易平台，$CNRX 发行前 Genesis 积分季。社交/内容路线零成本，交易路线需资金。',
+    projectUrl: 'https://genesis.cancore.io',
+    logoUrl: '/logos/cancore-genesis.png',
+    category: 'DeFi',
     chain: 'MULTI',
     status: 'active',
-    estimatedValue: '$500-$5000',
+    estimatedValue: '未公布（起始池为供应量 5%，兑换率未公布）',
     difficulty: 'medium',
-    requirements: [
-      '跨链桥接资产',
-      '使用支持的 DApp',
-      '持有一定时间'
-    ],
+    requirements: ['连接钱包', '做社交/内容任务（零成本）或交易任务（需资金）'],
     steps: [
-      '连接钱包到 Stargate Finance',
-      '进行跨链桥接（至少5次不同链）',
-      '使用其他 LayerZero 生态 DApp',
-      '保持活跃度'
+      '打开官网连接钱包',
+      '做 Genesis Voice 任务（X/Discord 内容）',
+      '可选：完成结算交易/跨链/AI Agent 交易',
+      '每周签到保持 streak',
+      '等官方公布快照与领取',
     ],
-    deadline: '2026-06-01',
     verified: true,
     featured: true,
-    createdAt: '2026-01-15',
-    updatedAt: '2026-02-01'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '2',
-    slug: 'zksync-era',
-    name: 'zkSync Era',
-    description: 'Matter Labs 开发的 zkRollup L2 扩容方案，已确认会发币。',
-    projectUrl: 'https://zksync.io',
-    logoUrl: '/logos/zksync.png',
-    category: 'L2',
-    chain: 'ZK',
+    slug: 'grass',
+    name: 'Grass Points Stage 3',
+    description: 'DePIN 带宽共享网络，分享闲置家庭网络供 AI 网页数据采集，Stage 3 积分进行中。零成本。只从官网下载，谨防仿冒站。',
+    projectUrl: 'https://grass.io',
+    logoUrl: '/logos/grass.png',
+    category: 'Infrastructure',
+    chain: 'SOL',
     status: 'active',
-    estimatedValue: '$1000-$10000',
+    estimatedValue: '未公布（Stage 3 奖励币种/汇率未确认）',
     difficulty: 'easy',
-    requirements: [
-      '在 zkSync Era 上交互',
-      '使用主流 DeFi 协议',
-      '保持月活'
-    ],
+    requirements: ['官网注册', '下载官方应用并保持在线'],
     steps: [
-      '通过官方桥转入 ETH',
-      '在 SyncSwap/Mute 进行交易',
-      '提供流动性',
-      '铸造 NFT',
-      '每月保持活跃'
+      '官网注册',
+      '下载官方 Android/桌面/浏览器应用',
+      '保持在线赚 Uptime Points',
+      '有真实流量时赚 Network Points',
+      '关注官方 Stage 3 结算公告',
     ],
     verified: true,
     featured: true,
-    createdAt: '2026-01-10',
-    updatedAt: '2026-02-05'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '3',
-    slug: 'scroll',
-    name: 'Scroll',
-    description: 'zkEVM L2 扩容方案，与以太坊完全兼容。',
-    projectUrl: 'https://scroll.io',
-    logoUrl: '/logos/scroll.png',
-    category: 'L2',
-    chain: 'ETH',
+    slug: 'reya',
+    name: 'Reya Chain Points Season 2',
+    description: '自有 L2 上的链上永续/现货交易所，Season 2 为 REYA 发行前最后一季。需资金，杠杆与清算风险自负。',
+    projectUrl: 'https://reya.xyz',
+    logoUrl: '/logos/reya.png',
+    category: 'DeFi',
+    chain: 'MULTI',
     status: 'active',
-    estimatedValue: '$500-$3000',
-    difficulty: 'easy',
-    requirements: [
-      '桥接资产到 Scroll',
-      '使用生态 DApp'
-    ],
+    estimatedValue: '未公布（至少 3% REYA 供应量，兑换率未公布）',
+    difficulty: 'hard',
+    requirements: ['加入 waitlist 获准入', '存入 USDC 交易或质押'],
     steps: [
-      '使用官方桥转入资产',
-      '在 Ambient/Zebra 交易',
-      '参与 Scroll Origins NFT'
+      '官网加入 waitlist',
+      '获准入后存入 USDC',
+      '做永续/现货交易量并持有仓位',
+      '或质押 USDC 进 Reya Liquidity Pool',
+      '邀请好友得 10% 返点',
     ],
     verified: true,
     featured: false,
-    createdAt: '2026-01-20',
-    updatedAt: '2026-02-03'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '4',
-    slug: 'eigenlayer',
-    name: 'EigenLayer',
-    description: '再质押协议，允许ETH质押者获得额外收益。',
-    projectUrl: 'https://eigenlayer.xyz',
-    logoUrl: '/logos/eigenlayer.png',
+    slug: 'extended-xten',
+    name: 'Extended XTEN 签署领取',
+    description: '永续合约交易所 XTEN 已发行，合格积分持有者须在年底前签署领取条款。新用户无资格，非新撸机会。',
+    projectUrl: 'https://extended.exchange',
+    logoUrl: '/logos/extended-xten.png',
     category: 'DeFi',
-    chain: 'ETH',
+    chain: 'MULTI',
     status: 'active',
-    estimatedValue: '$2000-$20000',
-    difficulty: 'medium',
-    requirements: [
-      '质押 ETH 或 LST',
-      '委托给运营商'
-    ],
+    estimatedValue: '创世供应 30% 全额解锁（仅限已合格者）',
+    difficulty: 'easy',
+    requirements: ['2026-11-06 快照时为合格积分持有者', '使用自托管钱包接收'],
     steps: [
-      '准备 stETH/rETH 等 LST',
-      '在 EigenLayer 存入',
-      '委托给运营商',
-      '等待积分积累'
+      '登录 app.extended.exchange',
+      '查看 Community Distribution 条款',
+      '在截止前签署接受',
+      '用自托管钱包接收（交易所地址不可）',
+      '核对官方合约，勿信假领取站',
     ],
+    deadline: '2026-12-31',
     verified: true,
     featured: true,
-    createdAt: '2026-01-05',
-    updatedAt: '2026-02-06'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '5',
-    slug: 'berachain',
-    name: 'Berachain',
-    description: '基于流动性证明的 L1 公链，社区氛围浓厚。',
-    projectUrl: 'https://berachain.com',
-    logoUrl: '/logos/berachain.png',
-    category: 'Infrastructure',
+    slug: 'ink',
+    name: 'Ink (INK)',
+    description: 'Kraken 的以太坊 L2（Optimism Superchain），INK 代币预计 2027 Q1 TGE。当前无 INK 领取页，任何领取站都是诈骗。',
+    projectUrl: 'https://inkonchain.com',
+    logoUrl: '/logos/ink.png',
+    category: 'L2',
     chain: 'ETH',
-    status: 'upcoming',
-    estimatedValue: '$1000-$5000',
-    difficulty: 'hard',
-    requirements: [
-      '参与测试网',
-      '社区活跃'
-    ],
+    status: 'active',
+    estimatedValue: '未公布（空投规模/兑换率未公布）',
+    difficulty: 'medium',
+    requirements: ['Kraken Pro 账户（需 KYC）或生态 DApp 参与'],
     steps: [
-      '加入 Discord 社区',
-      '参与测试网活动',
-      '获取测试网 NFT',
-      '等待主网上线'
+      '关注官方分配细则',
+      'Kraken Pro 交易/持有/质押赚 Ink Points（需 KYC）',
+      '或在 Nado 永续 DEX 交易赚积分',
+      '或 Tydro 借贷提供流动性',
+      '等 Kraken Drops 资格公布',
     ],
-    deadline: '2026-03-01',
     verified: true,
     featured: false,
-    createdAt: '2026-02-01',
-    updatedAt: '2026-02-06'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '6',
-    slug: 'monad',
-    name: 'Monad',
-    description: '高性能 EVM L1，10000 TPS 目标。',
-    projectUrl: 'https://monad.xyz',
-    logoUrl: '/logos/monad.png',
-    category: 'Infrastructure',
+    slug: 'axis',
+    name: 'Axis Season 2 Vectors',
+    description: '量化收益协议，发行合成美元 USDx 与质押版 sUSDx，Season 2 以 Vectors 计分。需资金，属潜在空投。',
+    projectUrl: 'https://axis.to',
+    logoUrl: '/logos/axis.png',
+    category: 'DeFi',
     chain: 'ETH',
-    status: 'upcoming',
-    estimatedValue: '$500-$3000',
+    status: 'active',
+    estimatedValue: '未公布（未发币，Vectors 兑换未公布）',
     difficulty: 'medium',
-    requirements: [
-      '加入等待名单',
-      '社区活跃'
-    ],
+    requirements: ['持有 USDx/sUSDx 或组 LP'],
     steps: [
-      '关注官方 Twitter',
-      '加入 Discord',
-      '等待测试网'
+      '官网连接钱包',
+      '持有 USDx 或 sUSDx',
+      '或组 Curve LP',
+      '填邀请码 +10%',
+      '关注官方代币公告',
     ],
-    verified: false,
+    verified: true,
     featured: false,
-    createdAt: '2026-02-05',
-    updatedAt: '2026-02-06'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '7',
-    slug: 'linea',
-    name: 'Linea',
-    description: 'ConsenSys 开发的 zkEVM L2，背靠 MetaMask 生态。',
-    projectUrl: 'https://linea.build',
-    logoUrl: '/logos/linea.png',
-    category: 'L2',
-    chain: 'ETH',
+    slug: 'noon',
+    name: 'Noon December Staking Season',
+    description: '收益型稳定币协议（USN/sUSN），NOON 已上线，积分按月兑换 NOON。需资金，稳定币脱锚风险自负。',
+    projectUrl: 'https://noon.capital',
+    logoUrl: '/logos/noon.png',
+    category: 'DeFi',
+    chain: 'MULTI',
     status: 'active',
-    estimatedValue: '$500-$2000',
-    difficulty: 'easy',
-    requirements: [
-      '桥接资产到 Linea',
-      '使用生态 DApp',
-      '参与 Linea Voyage'
-    ],
+    estimatedValue: '按月池分配，个人份额未公布',
+    difficulty: 'medium',
+    requirements: ['持有 USN/sUSN 或提供流动性'],
     steps: [
-      '使用官方桥转入 ETH',
-      '在 SyncSwap 交易',
-      '参与 Linea Voyage 活动',
-      '铸造 Linea Voyage NFT'
+      '官网连接钱包',
+      '持有 USN/sUSN',
+      '在支持场所提供流动性',
+      '邀请得 10%',
+      '月末按积分领取 NOON',
     ],
+    deadline: '2026-12-31',
     verified: true,
     featured: false,
-    createdAt: '2026-01-18',
-    updatedAt: '2026-02-05'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '8',
-    slug: 'starknet',
-    name: 'StarkNet',
-    description: 'StarkWare 开发的 ZK-STARK L2，已发币但仍有生态激励。',
-    projectUrl: 'https://starknet.io',
-    logoUrl: '/logos/starknet.png',
-    category: 'L2',
+    slug: 'risex',
+    name: 'RISEx Season 1 Ignite',
+    description: 'RISE Chain（以太坊 L2）上全链上永续/现货交易所，Season 1 每周发积分。需资金。',
+    projectUrl: 'https://rise.trade',
+    logoUrl: '/logos/risex.png',
+    category: 'DeFi',
     chain: 'ETH',
     status: 'active',
-    estimatedValue: '$200-$1000',
-    difficulty: 'medium',
-    requirements: [
-      '使用 StarkNet 生态',
-      '参与 DeFi 协议'
-    ],
+    estimatedValue: '未公布（代币/兑换率均未公布）',
+    difficulty: 'hard',
+    requirements: ['确认准入方式', '存入资金交易'],
     steps: [
-      '创建 Argent X 或 Braavos 钱包',
-      '桥接 ETH 到 StarkNet',
-      '在 JediSwap/10kSwap 交易',
-      '参与借贷协议'
+      '官网确认准入方式',
+      '存入资金',
+      '做 maker/taker 交易量',
+      '保持持仓时长',
+      '每周二 14:00 UTC 查积分到账',
     ],
     verified: true,
     featured: false,
-    createdAt: '2026-01-12',
-    updatedAt: '2026-02-04'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '9',
-    slug: 'base',
-    name: 'Base',
-    description: 'Coinbase 推出的 L2，生态快速发展中。',
-    projectUrl: 'https://base.org',
-    logoUrl: '/logos/base.png',
-    category: 'L2',
-    chain: 'BASE',
+    slug: 'bulk',
+    name: 'BULK AURA',
+    description: 'Solana 永续 DEX（自有执行层），AURA 积分每周发放。邀请制，需资金，杠杆风险自负。',
+    projectUrl: 'https://bulk.trade',
+    logoUrl: '/logos/bulk.png',
+    category: 'DeFi',
+    chain: 'SOL',
     status: 'active',
-    estimatedValue: '$300-$1500',
-    difficulty: 'easy',
-    requirements: [
-      '在 Base 上交互',
-      '使用生态协议'
-    ],
+    estimatedValue: '未公布（空投/代币未官方确认）',
+    difficulty: 'hard',
+    requirements: ['邀请链接准入', '存入 USDC'],
     steps: [
-      '通过官方桥转入资产',
-      '在 Aerodrome 交易',
-      '参与 Onchain Summer 活动',
-      '铸造 Base NFT'
+      '通过邀请链接获得准入',
+      '存入 USDC',
+      '交易/提供流动性',
+      '参加每周挑战',
+      '邀请好友赚积分',
     ],
     verified: true,
-    featured: true,
-    createdAt: '2026-01-25',
-    updatedAt: '2026-02-06'
+    featured: false,
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '10',
-    slug: 'arbitrum-stylus',
-    name: 'Arbitrum Stylus',
-    description: 'Arbitrum 新一代技术升级，支持 WASM 智能合约。',
-    projectUrl: 'https://arbitrum.io',
-    logoUrl: '/logos/arbitrum.png',
-    category: 'L2',
-    chain: 'ARB',
+    slug: 'ekiden',
+    name: 'Ekiden XP',
+    description: 'Canton Network 上的订单簿永续合约交易所，XP 积分与未来社区代币分配挂钩。需资金。',
+    projectUrl: 'https://ekiden.fi',
+    logoUrl: '/logos/ekiden.png',
+    category: 'DeFi',
+    chain: 'MULTI',
     status: 'active',
-    estimatedValue: '$100-$500',
-    difficulty: 'medium',
-    requirements: [
-      '在 Arbitrum 保持活跃',
-      '使用 Stylus 生态应用'
-    ],
+    estimatedValue: '未公布（代币名/兑换率未公布）',
+    difficulty: 'hard',
+    requirements: ['登录并存入保证金'],
     steps: [
-      '保持 Arbitrum 活跃度',
-      '参与 Stylus 测试网',
-      '使用新上线的 Stylus DApp'
+      'Google 登录或 Console Wallet 连接',
+      '存入保证金',
+      'taker/maker 交易赚 XP',
+      '持仓赚 XP',
+      '做任务与邀请',
     ],
     verified: true,
     featured: false,
-    createdAt: '2026-02-01',
-    updatedAt: '2026-02-06'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '11',
-    slug: 'hyperliquid',
-    name: 'Hyperliquid',
-    description: '链上永续合约 DEX，交易量快速增长。',
-    projectUrl: 'https://hyperliquid.xyz',
-    logoUrl: '/logos/hyperliquid.png',
+    slug: 'decibel',
+    name: 'Decibel Amps Season 1',
+    description: 'Aptos Labs 孵化的 Aptos 永续/现货 DEX，Amps Season 1 进行中。需资金，美国等地区受限。',
+    projectUrl: 'https://decibel.trade',
+    logoUrl: '/logos/decibel.png',
     category: 'DeFi',
-    chain: 'ARB',
+    chain: 'MULTI',
     status: 'active',
-    estimatedValue: '$1000-$5000',
-    difficulty: 'medium',
-    requirements: [
-      '进行交易',
-      '保持交易量'
-    ],
+    estimatedValue: '未公布（条款称积分无货币价值）',
+    difficulty: 'hard',
+    requirements: ['Aptos 钱包', '存入 USDC'],
     steps: [
-      '连接钱包',
-      '充值 USDC',
-      '进行永续合约交易',
-      '保持活跃交易'
+      '连接 Aptos 钱包',
+      '存入 USDC',
+      '每日交易赚 Amps',
+      '保持交易 streak',
+      '邀请或存 DLP 金库',
     ],
-    deadline: '2026-04-01',
     verified: true,
-    featured: true,
-    createdAt: '2026-01-08',
-    updatedAt: '2026-02-06'
+    featured: false,
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '12',
-    slug: 'blast',
-    name: 'Blast',
-    description: 'Blur 团队推出的 L2，原生收益机制。',
-    projectUrl: 'https://blast.io',
-    logoUrl: '/logos/blast.png',
-    category: 'L2',
+    slug: 'apyx',
+    name: 'Apyx Pips Season 2',
+    description: '分红背书稳定币项目（apxUSD 等），Pips Season 2 分配 9% APYX。需资金，美国、欧盟受限。',
+    projectUrl: 'https://app.apyx.fi',
+    logoUrl: '/logos/apyx.png',
+    category: 'DeFi',
     chain: 'ETH',
     status: 'active',
-    estimatedValue: '$500-$3000',
-    difficulty: 'easy',
-    requirements: [
-      '存入 ETH/稳定币',
-      '使用生态 DApp'
-    ],
+    estimatedValue: 'Season 2 为 9% APYX，TGE 全额解锁',
+    difficulty: 'hard',
+    requirements: ['持有/commit apxUSD 或 LP 路线'],
     steps: [
-      '桥接 ETH 到 Blast',
-      '在生态 DApp 中使用',
-      '邀请好友获得积分',
-      '等待 Gold 兑换'
+      '官网连接钱包',
+      'commit apxUSD（14 天解绑冷却）',
+      '或 Pendle/Exponent YT 路线',
+      '或 LP/借贷路线',
+      '等新 TGE 日期公布',
     ],
     verified: true,
     featured: false,
-    createdAt: '2026-01-22',
-    updatedAt: '2026-02-05'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '13',
-    slug: 'eclipse',
-    name: 'Eclipse',
-    description: '首个 SVM L2，将 Solana 虚拟机带到以太坊。',
-    projectUrl: 'https://eclipse.xyz',
-    logoUrl: '/logos/eclipse.png',
-    category: 'L2',
+    slug: 'saturn-credit',
+    name: 'Saturn Credit Titan Points Season 3',
+    description: '链上数字信贷/稳定币协议（USDat/sUSDat），Titan Points Season 3。需资金，美国/欧盟受限。',
+    projectUrl: 'https://saturn.credit',
+    logoUrl: '/logos/saturn-credit.png',
+    category: 'DeFi',
     chain: 'ETH',
-    status: 'upcoming',
-    estimatedValue: '$500-$2000',
-    difficulty: 'medium',
-    requirements: [
-      '参与测试网',
-      '社区互动'
-    ],
+    status: 'active',
+    estimatedValue: '未公布（最高 5% STRN，积分不构成代币承诺）',
+    difficulty: 'hard',
+    requirements: ['持有 USDat/sUSDat 或组 LP'],
     steps: [
-      '加入 Discord',
-      '参与测试网活动',
-      '完成社区任务'
+      '官网连接钱包',
+      '持有 USDat 或 sUSDat',
+      '或组 Curve/Pancake LP',
+      '或 Pendle YT',
+      '关注官方结算公告',
     ],
-    verified: false,
+    verified: true,
     featured: false,
-    createdAt: '2026-02-03',
-    updatedAt: '2026-02-06'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '14',
-    slug: 'zora',
-    name: 'Zora',
-    description: 'NFT 铸造和交易平台，自己的 L2 网络。',
-    projectUrl: 'https://zora.co',
-    logoUrl: '/logos/zora.png',
-    category: 'NFT',
-    chain: 'ETH',
+    slug: 'river',
+    name: 'River Season 7 / River4FUN',
+    description: '链抽象稳定币协议（satUSD），River4FUN 发帖即可赚积分，Season 7 年底截止。社交路线零成本，兑换需少量 BNB gas。',
+    projectUrl: 'https://riverai.inc',
+    logoUrl: '/logos/river.png',
+    category: 'Social',
+    chain: 'BNB',
     status: 'active',
-    estimatedValue: '$200-$1000',
+    estimatedValue: '总池最高为供应 30%，兑换为质押 RIVER，汇率动态',
     difficulty: 'easy',
-    requirements: [
-      '铸造 NFT',
-      '收藏和交易'
-    ],
+    requirements: ['连接钱包并绑定 X 账号'],
     steps: [
-      '连接钱包到 Zora',
-      '铸造免费 NFT',
-      '收藏其他创作者作品',
-      '创建自己的 NFT'
+      '打开 app 连接钱包',
+      '绑定 X 账号',
+      '发帖并 @River4FUN 赚积分',
+      '或 mint/stake satUSD',
+      '截止前兑换为 Staked RIVER（需少量 BNB gas）',
     ],
+    deadline: '2026-12-31',
     verified: true,
-    featured: false,
-    createdAt: '2026-01-28',
-    updatedAt: '2026-02-05'
+    featured: true,
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '15',
-    slug: 'polymarket',
-    name: 'Polymarket',
-    description: '去中心化预测市场，Polygon 上热门应用。',
-    projectUrl: 'https://polymarket.com',
-    logoUrl: '/logos/polymarket.png',
+    slug: 're-protocol',
+    name: 'Re Protocol Season 3',
+    description: '去中心化再保险协议（reUSD/reUSDe 背书），积分 Season 3 为期 180 天。需资金。',
+    projectUrl: 'https://re.xyz',
+    logoUrl: '/logos/re-protocol.png',
     category: 'DeFi',
     chain: 'ETH',
     status: 'active',
-    estimatedValue: '$300-$1500',
-    difficulty: 'easy',
-    requirements: [
-      '参与预测市场',
-      '保持交易活跃'
-    ],
+    estimatedValue: '2.75% RE 加未领取回收份额，分四期归属',
+    difficulty: 'hard',
+    requirements: ['持有/借贷 reUSD 或 reUSDe'],
     steps: [
-      '注册账户并 KYC',
-      '充值 USDC',
-      '参与预测市场交易',
-      '保持活跃度'
+      '官网连接钱包',
+      '持有/借贷/循环 reUSD 或 reUSDe',
+      '或 Pendle YT/SY 路线',
+      '或 LP 路线',
+      'Season 2 合格者 2027-02-10 前领取（可能需 KYC）',
     ],
+    deadline: '2027-06-09',
     verified: true,
     featured: false,
-    createdAt: '2026-01-30',
-    updatedAt: '2026-02-06'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '16',
-    slug: 'magic-eden',
-    name: 'Magic Eden',
-    description: '多链 NFT 市场，覆盖 Solana/ETH/BTC。',
-    projectUrl: 'https://magiceden.io',
-    logoUrl: '/logos/magiceden.png',
-    category: 'NFT',
-    chain: 'MULTI',
+    slug: 'bitrobot',
+    name: 'BitRobot Bolts',
+    description: '开放机器人实验室/数据网络，贡献机器人数据与模型测试赚 Bolts 积分。零成本（时间成本），勿为积分购买硬件。',
+    projectUrl: 'https://bitrobot.ai',
+    logoUrl: '/logos/bitrobot.png',
+    category: 'AI',
+    chain: 'SOL',
     status: 'active',
-    estimatedValue: '$200-$800',
-    difficulty: 'easy',
-    requirements: [
-      '使用平台交易',
-      '多链参与'
-    ],
+    estimatedValue: '未公布（未发币，Bolts 无兑换承诺）',
+    difficulty: 'medium',
+    requirements: ['官网注册', '完成子网任务'],
     steps: [
-      '连接钱包',
-      '在不同链上交易 NFT',
-      '参与 Rewards 计划',
-      '收集钻石积分'
+      '官网注册',
+      '选择活跃子网任务',
+      '远程驾驶/机械臂模拟/视频数据任务',
+      '邀请得 10%',
+      '查 Bolts 到账',
     ],
     verified: true,
-    featured: false,
-    createdAt: '2026-02-02',
-    updatedAt: '2026-02-06'
+    featured: true,
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '17',
-    slug: 'axiom-trade',
-    name: 'Axiom Trade',
-    description: 'Solana 上高收入的永续合约 DEX，DefiLlama 数据显示为 Solana 收入最高的协议之一。',
-    projectUrl: 'https://axiom.trade',
-    logoUrl: '/logos/axiom.png',
-    category: 'DeFi',
-    chain: 'SOL',
+    slug: 'gaea',
+    name: 'GAEA',
+    description: 'AI Agent/情感数据项目，SOUL Points 与空投 App 已上线，TGE 临近。高风险：官方收益宣称为营销口径，未核实。只用官方域名，不下载不明 App。',
+    projectUrl: 'https://aigaea.net',
+    logoUrl: '/logos/gaea.png',
+    category: 'AI',
+    chain: 'BASE',
     status: 'active',
-    estimatedValue: '$500-$5000',
-    difficulty: 'medium',
-    requirements: [
-      '在 Axiom 上进行交易',
-      '保持交易量',
-      '使用平台功能'
-    ],
+    estimatedValue: '未公布（社区份额口径不一，个人分配未公布）',
+    difficulty: 'easy',
+    requirements: ['只用官方域名网页版'],
     steps: [
-      '连接 Solana 钱包',
-      '充值 USDC/SOL',
-      '进行 Memecoin 或永续合约交易',
-      '持续保持活跃交易量'
+      '只用官方域名网页版',
+      '每日签到/训练任务赚 SP 与 SXP',
+      '查空投资格',
+      'TGE 前后按官方公告领取',
+      '不下载不明 App、不分享助记词',
     ],
-    deadline: '2026-03-31',
+    deadline: '2026-12-28',
     verified: true,
     featured: true,
-    createdAt: '2026-02-09',
-    updatedAt: '2026-02-09'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '18',
-    slug: 'fuel-network',
-    name: 'Fuel Network',
-    description: '模块化执行层，长期测试网运行，开发者参与度高。',
-    projectUrl: 'https://fuel.network',
-    logoUrl: '/logos/fuel.png',
-    category: 'Infrastructure',
-    chain: 'ETH',
-    status: 'upcoming',
-    estimatedValue: '$500-$3000',
+    slug: 'solstice',
+    name: 'Solstice Flares Season 4',
+    description: 'Solana 收益/稳定币协议（USX/eUSX），Flares Season 4 进行中。需资金（最低 1 USX）。',
+    projectUrl: 'https://app.solstice.finance',
+    logoUrl: '/logos/solstice.png',
+    category: 'DeFi',
+    chain: 'SOL',
+    status: 'active',
+    estimatedValue: 'Season 4 分配待公布',
     difficulty: 'medium',
-    requirements: [
-      '参与测试网交互',
-      '使用钱包功能',
-      '开发者活动'
-    ],
+    requirements: ['Solana 钱包', '持有至少 1 USX'],
     steps: [
-      '创建 Fuel 钱包',
-      '获取测试网代币',
-      '与测试网 dApp 交互',
-      '参与开发者活动'
+      '连接 Solana 钱包',
+      '持有 USX（最低 1 USX）',
+      '或 Kamino 借贷',
+      '或 Orca/Raydium 组池',
+      '季末查倍数结算',
     ],
+    deadline: '2027-04-01',
     verified: true,
-    featured: true,
-    createdAt: '2026-02-09',
-    updatedAt: '2026-02-09'
+    featured: false,
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '19',
-    slug: 'zetachain',
-    name: 'ZetaChain',
-    description: '跨链互操作协议，奖励跨多链资产转移和 dApp 交互。',
-    projectUrl: 'https://zetachain.com',
-    logoUrl: '/logos/zetachain.png',
-    category: 'Infrastructure',
+    slug: 'jumper',
+    name: 'Jumper JUMP',
+    description: '多链兑换/跨链应用（自 LI.FI 分拆），JUMP 空投已定分配，TGE 推迟至 2027 Q1。新用户已无资格。',
+    projectUrl: 'https://checker.jumper.xyz',
+    logoUrl: '/logos/jumper.png',
+    category: 'DeFi',
     chain: 'MULTI',
-    status: 'active',
-    estimatedValue: '$200-$1500',
+    status: 'upcoming',
+    estimatedValue: '供应 5% 分给 7,748 名用户（仅限已合格者）',
     difficulty: 'easy',
-    requirements: [
-      '跨链资产转移',
-      'dApp 交互'
-    ],
+    requirements: ['2026-12-01 快照时 Loyalty Pass 17 级以上'],
     steps: [
-      '连接钱包到 ZetaChain',
-      '进行跨链转账',
-      '使用生态 dApp',
-      '参与 ZETA 代币活动'
+      '打开官方 checker（手动输入核对域名）',
+      '连接钱包查资格',
+      '等官方公布 TGE 日期与新领取页',
+      'TGE 当日在新页面领取',
     ],
     verified: true,
     featured: false,
-    createdAt: '2026-02-09',
-    updatedAt: '2026-02-09'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '20',
-    slug: 'etherfi',
-    name: 'Ether.fi',
-    description: 'DeFi 再质押协议，通过质押 ETH 和持有 eETH 获得积分奖励。',
-    projectUrl: 'https://ether.fi',
-    logoUrl: '/logos/etherfi.png',
-    category: 'DeFi',
-    chain: 'ETH',
+    slug: 'flop-network',
+    name: 'Flop Network 测试网',
+    description: 'Arthur Hayes/Flop Labs 的 AI 推理链，公开测试网已上线，计分季约 90 天。Agent 路线零成本，矿工路线需硬件。空投未承诺，属投机。',
+    projectUrl: 'https://docs.flop.network',
+    logoUrl: '/logos/flop-network.png',
+    category: 'Infrastructure',
+    chain: 'MULTI',
     status: 'active',
-    estimatedValue: '$500-$3000',
-    difficulty: 'medium',
-    requirements: [
-      'ETH 再质押',
-      '持有 eETH',
-      '参与合作 DeFi 协议'
-    ],
+    estimatedValue: '未公布（未发币，空投未承诺）',
+    difficulty: 'hard',
+    requirements: ['读官方文档', '领测试网水龙头'],
     steps: [
-      '准备 ETH',
-      '在 Ether.fi 质押获得 eETH',
-      '参与任务获取积分',
-      '积分将转换为 ETHFI 代币'
+      '读官方文档并核对官方 X 置顶链接',
+      '领测试网水龙头',
+      '以 Agent 身份消费测试网 FLOP 做推理',
+      '矿工需 NVIDIA GPU（约 24GB 显存）',
+      '等 2027 Q1 空投草案',
     ],
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-09',
-    updatedAt: '2026-02-09'
+    verified: false,
+    featured: false,
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '21',
-    slug: 'ai-arena',
-    name: 'AI Arena',
-    description: 'Play-to-Earn 游戏，基于游戏表现而非被动挖矿分配奖励。',
-    projectUrl: 'https://aiarena.io',
-    logoUrl: '/logos/aiarena.png',
-    category: 'Gaming',
-    chain: 'ARB',
-    status: 'active',
-    estimatedValue: '$100-$800',
-    difficulty: 'medium',
-    requirements: [
-      '进行游戏对战',
-      '提升排名'
-    ],
+    slug: 'base-watch',
+    name: 'Base（观察）',
+    description: 'Coinbase 的以太坊 L2。截至 2026-10-30 无代币/空投/积分/快照官方宣布，纯猜测。任何 Base 代币领取站都应视为诈骗。',
+    projectUrl: 'https://base.org',
+    logoUrl: '/logos/base-watch.png',
+    category: 'L2',
+    chain: 'BASE',
+    status: 'upcoming',
+    estimatedValue: '未公布（无官方空投确认）',
+    difficulty: 'easy',
+    requirements: ['无官方空投，切勿连接不明领取站'],
     steps: [
-      '注册 AI Arena 账号',
-      '连接钱包',
-      '进行对战提升排名',
-      '根据表现获得奖励'
+      '关注 Base 官方渠道',
+      '不要相信任何 Base 空投领取链接',
+      '等官方宣布后再评估',
     ],
     verified: true,
     featured: false,
-    createdAt: '2026-02-09',
-    updatedAt: '2026-02-09'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
   {
     id: '22',
-    slug: 'friend-tech',
-    name: 'friend.tech',
-    description: 'SocialFi 平台，通过社交活动和 Key 交易获得奖励。',
-    projectUrl: 'https://friend.tech',
-    logoUrl: '/logos/friendtech.png',
-    category: 'Social',
-    chain: 'BASE',
-    status: 'active',
-    estimatedValue: '$200-$1000',
-    difficulty: 'easy',
-    requirements: [
-      '账户活跃',
-      'Key 交易',
-      '社交互动'
-    ],
-    steps: [
-      '注册 friend.tech 账号',
-      '绑定 Twitter',
-      '买卖 Key 保持活跃',
-      '参与社交互动和推荐'
-    ],
-    verified: true,
-    featured: false,
-    createdAt: '2026-02-09',
-    updatedAt: '2026-02-09'
-  },
-  {
-    id: '23',
-    slug: 'megaeth',
-    name: 'MegaETH',
-    description: '超高性能以太坊 L2，主网于 2月9日上线。MEGA 代币 TGE 预计 2-3 月进行，早期用户有积分奖励。',
-    projectUrl: 'https://megaeth.com',
-    logoUrl: '/logos/megaeth.png',
-    category: 'L2',
-    chain: 'ETH',
-    status: 'active',
-    estimatedValue: '$500-$5000',
-    difficulty: 'medium',
-    requirements: [
-      '参与主网交互',
-      '使用生态 DApp',
-      '积累积分'
-    ],
-    steps: [
-      '连接钱包到 MegaETH 主网',
-      '桥接资产到 MegaETH',
-      '使用生态内 DeFi 协议',
-      '积累积分等待 TGE'
-    ],
-    deadline: '2026-03-31',
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-11',
-    updatedAt: '2026-02-11'
-  },
-  {
-    id: '24',
-    slug: 'backpack',
-    name: 'Backpack',
-    description: 'Solana 生态交易所，由前 FTX 高管创办。宣布将 25% 代币用于空投，早期用户和交易活跃用户将获得奖励。',
-    projectUrl: 'https://backpack.exchange',
-    logoUrl: '/logos/backpack.png',
+    slug: 'polymarket-watch',
+    name: 'Polymarket（观察）',
+    description: '预测市场平台。截至 2026-12-24 无 POLY 代币、无快照、无资格规则、无领取页，官方称未宣布空投。任何 POLY 领取站都是诈骗，官网仅 polymarket.com。',
+    projectUrl: 'https://polymarket.com',
+    logoUrl: '/logos/polymarket-watch.png',
     category: 'DeFi',
-    chain: 'SOL',
-    status: 'active',
-    estimatedValue: '$1000-$10000',
-    difficulty: 'medium',
-    requirements: [
-      '注册并完成 KYC',
-      '进行交易',
-      '保持活跃'
-    ],
-    steps: [
-      '注册 Backpack 交易所账户',
-      '完成身份验证',
-      '进行现货或永续合约交易',
-      '持续保持交易量'
-    ],
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-11',
-    updatedAt: '2026-02-11'
-  },
-  {
-    id: '25',
-    slug: 'nexira',
-    name: 'Nexira',
-    description: '跨游戏经济协议，通过 Ruby 积分系统奖励玩家。积分将于 2月19-23日解锁，2月24日左右转换为 $NEXI。',
-    projectUrl: 'https://nexira.ai',
-    logoUrl: '/logos/nexira.png',
-    category: 'Gaming',
-    chain: 'ETH',
-    status: 'active',
-    estimatedValue: '$100-$1000',
-    difficulty: 'easy',
-    requirements: [
-      '完成任务',
-      '参与小活动',
-      '收集奖励箱'
-    ],
-    steps: [
-      '访问 nexira.ai/airdrops',
-      '注册账号并连接钱包',
-      '完成每日任务和小活动',
-      '领取奖励箱获取 Ruby'
-    ],
-    deadline: '2026-02-23',
-    verified: true,
-    featured: false,
-    createdAt: '2026-02-11',
-    updatedAt: '2026-02-11'
-  },
-  {
-    id: '26',
-    slug: 'alaya-ai',
-    name: 'Alaya AI',
-    description: 'Web3 AI 数据基础设施项目，通过社区参与标注、训练和验证 AI 数据集。BNB Chain Lucky Season 空投进行中。',
-    projectUrl: 'https://alaya.ai',
-    logoUrl: '/logos/alaya.png',
-    category: 'Infrastructure',
-    chain: 'BNB',
-    status: 'active',
-    estimatedValue: '$50-$500',
-    difficulty: 'easy',
-    requirements: [
-      '完成日常任务',
-      '参与数据标注训练任务'
-    ],
-    steps: [
-      '在 DappBay 注册活动',
-      '绑定 BNB Chain 钱包',
-      '完成每日任务',
-      '完成至少一个训练任务'
-    ],
-    deadline: '2026-02-21',
-    verified: true,
-    featured: false,
-    createdAt: '2026-02-11',
-    updatedAt: '2026-02-11'
-  },
-  {
-    id: '27',
-    slug: 'sodex',
-    name: 'SoDEX',
-    description: '基于 ValueChain 的去中心化交易所，主打高速交易和完全托管。空投领取已于 2月13日开启，通过 SoPoints 系统分配 $SOSO 代币。',
-    projectUrl: 'https://sodex.io',
-    logoUrl: '/logos/sodex.png',
-    category: 'DeFi',
-    chain: 'SOL',
-    status: 'active',
-    estimatedValue: '$100-$1000',
-    difficulty: 'easy',
-    requirements: [
-      '参与测试网交易',
-      '积累 SoPoints',
-      '每周快照前保持活跃'
-    ],
-    steps: [
-      '注册 SoDEX 测试网账户',
-      '进行交易积累 SoPoints',
-      '邀请好友获得 25% 额外奖励',
-      '等待每周二分配确认'
-    ],
-    deadline: '2026-08-01',
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-12',
-    updatedAt: '2026-02-12'
-  },
-  {
-    id: '28',
-    slug: 'lootgo',
-    name: 'LootGo',
-    description: 'Walk-to-earn GameFi 项目，像 Pokémon GO 一样通过走路收集 memecoins。无需初始资金投入，通过日常活动赚取加密货币。',
-    projectUrl: 'https://www.lootgo.app',
-    logoUrl: '/logos/lootgo.png',
-    category: 'Gaming',
     chain: 'MULTI',
-    status: 'active',
-    estimatedValue: '$50-$500',
-    difficulty: 'easy',
-    requirements: [
-      '下载 LootGo App',
-      '每日走路和开宝箱',
-      '完成任务获取奖励'
-    ],
-    steps: [
-      '下载并安装 LootGo 移动应用',
-      '创建账户并连接钱包',
-      '每天走路收集宝箱',
-      '完成游戏内任务',
-      '收集 memecoins 和 NFT 奖励'
-    ],
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-13',
-    updatedAt: '2026-02-13'
-  },
-  {
-    id: '29',
-    slug: 'loopscale',
-    name: 'Loopscale',
-    description: 'Solana 上的新一代 DeFi 借贷协议，通过模块化订单簿系统提供更高效的借贷市场。有积分奖励系统，预期会有空投。',
-    projectUrl: 'https://app.loopscale.com',
-    logoUrl: '/logos/loopscale.png',
-    category: 'DeFi',
-    chain: 'SOL',
-    status: 'active',
-    estimatedValue: '$200-$2000',
-    difficulty: 'medium',
-    requirements: [
-      '获取 waitlist code（beta 阶段）',
-      '存入资产并参与借贷',
-      '积累 Loopscale 积分'
-    ],
-    steps: [
-      '申请 waitlist 获取访问权限',
-      '连接 Solana 钱包',
-      '在平台上存入或借出资产',
-      '通过循环借贷获得更多积分',
-      '与合作伙伴项目（如 OnRe）获得双重奖励'
-    ],
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-13',
-    updatedAt: '2026-02-13'
-  },
-  {
-    id: '30',
-    slug: 'ionx-chain',
-    name: 'IONX Chain',
-    description: 'AI 驱动的区块链项目，预售已筹集超过 $8M。提供 5% loyalty airdrop 和高达 70% 的代币奖励，已通过 CertiK 和 Solid Proof 审计。',
-    projectUrl: 'https://ionxchain.com',
-    logoUrl: '/logos/ionx.png',
-    category: 'Infrastructure',
-    chain: 'ETH',
     status: 'upcoming',
-    estimatedValue: '$100-$1000',
+    estimatedValue: '未公布（无官方空投确认）',
     difficulty: 'easy',
-    requirements: [
-      '参与 presale',
-      '持有 IONX 代币',
-      '参与社区活动'
-    ],
+    requirements: ['无官方空投，切勿连接不明领取站'],
     steps: [
-      '访问官方网站参与预售',
-      '最低投资 $15',
-      '根据投资金额获得额外代币（25%-70%）',
-      '获得 5% loyalty airdrop',
-      '等待主网上线'
+      '只访问 polymarket.com',
+      '不要相信任何 POLY 空投领取链接',
+      '等官方宣布后再评估',
     ],
     verified: true,
     featured: false,
-    createdAt: '2026-02-13',
-    updatedAt: '2026-02-13'
+    createdAt: '2026-12-26',
+    updatedAt: '2026-12-26'
   },
-  {
-    id: '31',
-    slug: 'tord-labs',
-    name: 'Tord Labs',
-    description: 'DeFi + AI 交易生态系统，集成智能合约和人工智能交易工具。通过社交任务和钱包交互获取代币奖励。',
-    projectUrl: 'https://tordlabs.com/airdrop.html',
-    logoUrl: '/logos/tord-labs.png',
-    category: 'DeFi',
-    chain: 'BNB',
-    status: 'active',
-    estimatedValue: '$50000+',
-    difficulty: 'medium',
-    requirements: [
-      'BNB 钱包连接',
-      'X (Twitter) 关注和转发',
-      '加入 Telegram 社区',
-      '评论完成标记'
-    ],
-    steps: [
-      '访问 tordlabs.com/airdrop',
-      '连接 BNB 钱包',
-      '关注 @torddefi 并启用通知',
-      '在 X 上转发空投帖子',
-      '加入官方 Telegram',
-      '评论 DONE 并标签 5 个朋友',
-      '累积积分获取更高奖励'
-    ],
-    deadline: '2026-02-28',
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-15',
-    updatedAt: '2026-02-15'
-  },
-  {
-    id: '32',
-    slug: 'labubi-festival',
-    name: 'LABUBU Festival',
-    description: '限时空投活动，随机分配 100-1000 LABUBU 代币。在 PancakeSwap 或 Four.meme 上启动。',
-    projectUrl: 'https://pancakeswap.finance',
-    logoUrl: '/logos/labubu.png',
-    category: 'DeFi',
-    chain: 'BNB',
-    status: 'active',
-    estimatedValue: '$100-$1000',
-    difficulty: 'easy',
-    requirements: [
-      'BNB 钱包',
-      '参与活动窗口'
-    ],
-    steps: [
-      '访问 PancakeSwap 或 Four.meme',
-      '连接 BNB 钱包',
-      '参与 LABUBU 事件',
-      '领取随机奖励（100-1000 LABUBU）'
-    ],
-    deadline: '2026-02-23',
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-15',
-    updatedAt: '2026-02-15'
-  },
-  {
-    id: '33',
-    slug: 'azen-protocol',
-    name: 'AZEN Protocol',
-    description: '基于排名的空投竞赛，为 1000 名获奖者分配 $AZEN 代币。完成任务以获得排名分数。',
-    projectUrl: 'https://azen.protocol',
-    logoUrl: '/logos/azen.png',
-    category: 'Infrastructure',
-    chain: 'MULTI',
-    status: 'active',
-    estimatedValue: '$50-$500',
-    difficulty: 'medium',
-    requirements: [
-      '参与排名竞争',
-      '完成指定的链上和社交任务'
-    ],
-    steps: [
-      '注册 AZEN 账户',
-      '完成任务以获得排名分数',
-      '在 1000 名获奖者中竞争',
-      '根据排名最终获得 $AZEN 代币奖励'
-    ],
-    deadline: '2026-02-28',
-    verified: true,
-    featured: false,
-    createdAt: '2026-02-15',
-    updatedAt: '2026-02-15'
-  },
-  {
-    id: '34',
-    slug: 'quantummindai',
-    name: 'QuantumMindAI',
-    description: '去中心化神经网络平台。7% 代币供应（700 万 QMAI）用于空投，每个参与者获得 1000 QMAI。',
-    projectUrl: 'https://quantummindai.online',
-    logoUrl: '/logos/quantummindai.png',
-    category: 'AI',
-    chain: 'BNB',
-    status: 'active',
-    estimatedValue: '$100-$500',
-    difficulty: 'easy',
-    requirements: [
-      'BNB 钱包（需要燃气费）',
-      'Telegram 账户',
-      'Twitter 账户'
-    ],
-    steps: [
-      '连接钱包',
-      '加入官方 Telegram 频道',
-      '关注官方 Twitter',
-      '保持钱包中的 BNB（用于燃气费）',
-      '领取 1000 QMAI 代币'
-    ],
-    deadline: '2026-02-28',
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-17',
-    updatedAt: '2026-02-17'
-  }
-,
-  {
-    id: '35',
-    slug: 'foru-ai',
-    name: 'ForU AI',
-    description: 'ForU AI 是一个去中心化AI代理平台，提供2,500 USDT的高价值空投。基于Galxe平台运行。',
-    projectUrl: 'https://foru.ai',
-    logoUrl: '/logos/foru-ai.png',
-    category: 'AI',
-    chain: 'ETH',
-    status: 'active',
-    estimatedValue: '$2000-$5000',
-    difficulty: 'medium',
-    requirements: [
-      'Galxe账户',
-      '完成空投任务',
-      '运气抽签'
-    ],
-    steps: [
-      '访问Galxe上的ForU AI项目',
-      '完成指定任务',
-      '参与抽签池',
-      '领取2,500 USDT奖励'
-    ],
-    deadline: '2026-03-31',
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-18',
-    updatedAt: '2026-02-18'
-  },
-  {
-    id: '36',
-    slug: 'vera-ai',
-    name: 'Vera',
-    description: 'Vera 是一个革命性的AI基础设施项目，计划分配2,500 USDC的启动空投奖励。',
-    projectUrl: 'https://vera.ai',
-    logoUrl: '/logos/vera.png',
-    category: 'Infrastructure',
-    chain: 'ETH',
-    status: 'active',
-    estimatedValue: '$2000-$5000',
-    difficulty: 'medium',
-    requirements: [
-      'Galxe账户',
-      '官方渠道验证',
-      '社交媒体关注'
-    ],
-    steps: [
-      '在Galxe官网注册',
-      '完成启动竞选任务',
-      '关注官方社交媒体',
-      '通过验证领取2,500 USDC'
-    ],
-    deadline: '2026-04-30',
-    verified: false,
-    featured: true,
-    createdAt: '2026-02-18',
-    updatedAt: '2026-02-18'
-  },
-  {
-    id: '37',
-    slug: 'arena-club',
-    name: 'ARENA CLUB',
-    description: 'ARENA CLUB 是一个竞争型的GameFi平台，提供1,500 USDC的空投奖励。',
-    projectUrl: 'https://arenaclub.io',
-    logoUrl: '/logos/arena-club.png',
-    category: 'Gaming',
-    chain: 'MULTI',
-    status: 'active',
-    estimatedValue: '$1000-$3000',
-    difficulty: 'medium',
-    requirements: [
-      '参与挑战',
-      '完成指定任务',
-      '社区积分'
-    ],
-    steps: [
-      '访问ARENA CLUB官网',
-      '注册账户并连接钱包',
-      '参与社区挑战赛',
-      '根据排名领取USDC奖励'
-    ],
-    deadline: '2026-04-15',
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-18',
-    updatedAt: '2026-02-18'
-  },
-  {
-    id: '38',
-    slug: 'ecor-defi',
-    name: 'ECOR',
-    description: 'ECOR 是一个生态修复和DeFi平台，提供1,000 USDC的空投奖励给早期参与者。',
-    projectUrl: 'https://ecor.io',
-    logoUrl: '/logos/ecor.png',
-    category: 'DeFi',
-    chain: 'MULTI',
-    status: 'active',
-    estimatedValue: '$800-$2000',
-    difficulty: 'easy',
-    requirements: [
-      'Galxe账户',
-      '参与Staking或DeFi',
-      '社交媒体互动'
-    ],
-    steps: [
-      '在Galxe上找到ECOR项目',
-      '完成质押或交易任务',
-      '参与社区投票',
-      '领取1,000 USDC'
-    ],
-    deadline: '2026-03-30',
-    verified: true,
-    featured: true,
-    createdAt: '2026-02-18',
-    updatedAt: '2026-02-18'
-  },
-  {
-    id: '39',
-    slug: 'global-dollar-network',
-    name: 'Global Dollar Network',
-    description: 'Global Dollar Network 是一个革命性的支付和DeFi平台，致力于跨链支付和资产转移。',
-    projectUrl: 'https://globaldollar.network',
-    logoUrl: '/logos/gdn.png',
-    category: 'DeFi',
-    chain: 'MULTI',
-    status: 'active',
-    estimatedValue: '$500-$2000',
-    difficulty: 'easy',
-    requirements: [
-      '完成钱包验证',
-      '跨链支付体验',
-      '社区参与'
-    ],
-    steps: [
-      '访问官方网站',
-      '连接钱包并验证身份',
-      '完成跨链支付测试',
-      '参与社区治理任务'
-    ],
-    deadline: '2026-05-31',
-    verified: true,
-    featured: false,
-    createdAt: '2026-02-18',
-    updatedAt: '2026-02-18'
-  }
 ];
-
-// 辅助函数
-export function getAirdropBySlug(slug: string): Airdrop | undefined {
-  return mockAirdrops.find(a => a.slug === slug);
-}
-
-export function getFeaturedAirdrops(): Airdrop[] {
-  return mockAirdrops.filter(a => a.featured && a.status !== 'ended');
-}
-
-export function getUpcomingDeadlines(): Airdrop[] {
-  return mockAirdrops
-    .filter(a => a.deadline && a.status === 'active')
-    .sort((a, b) => new Date(a.deadline!).getTime() - new Date(b.deadline!).getTime())
-    .slice(0, 4);
-}
-
-export function getLatestAirdrops(): Airdrop[] {
-  return [...mockAirdrops]
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, 10);
-}
-
-export function filterAirdrops(options: {
-  category?: string;
-  chain?: string;
-  status?: string;
-  difficulty?: string;
-  search?: string;
-}): Airdrop[] {
-  return mockAirdrops.filter(a => {
-    if (options.category && a.category !== options.category) return false;
-    if (options.chain && a.chain !== options.chain) return false;
-    if (options.status && a.status !== options.status) return false;
-    if (options.difficulty && a.difficulty !== options.difficulty) return false;
-    if (options.search) {
-      const search = options.search.toLowerCase();
-      if (!a.name.toLowerCase().includes(search) && 
-          !a.description.toLowerCase().includes(search)) {
-        return false;
-      }
-    }
-    return true;
-  });
-}
